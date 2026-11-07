@@ -8,6 +8,7 @@ import {
   ResizablePanelGroup,
 } from "@/components/ui/resizable";
 import { StatusBar } from "@/components/status-bar";
+import { Toaster } from "@/components/toaster";
 import { useApp } from "@/hooks/use-app";
 
 export const App = () => {
@@ -18,7 +19,8 @@ export const App = () => {
       <Header />
       <Toolbar
         code={state.code}
-        isTranslating={state.isTranslating}
+        status={state.outputStatus}
+        durationMs={state.durationMs}
         onCodeChange={functions.handleCodeChange}
         onTranslate={functions.handleTranslate}
       />
@@ -42,6 +44,7 @@ export const App = () => {
         </ResizablePanelGroup>
       </main>
       <StatusBar line={state.cursor.line} column={state.cursor.column} />
+      <Toaster />
     </div>
   );
 };

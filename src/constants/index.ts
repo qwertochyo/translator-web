@@ -28,3 +28,8 @@ export const OutputStatus = {
 } as const;
 export type OutputStatus = (typeof OutputStatus)[keyof typeof OutputStatus];
 
+export const ToastType = {
+  SUCCESS: "success",
+  ERROR: "error",
+} as const;
+export type ToastType = (typeof ToastType)[keyof typeof ToastType];

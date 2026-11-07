@@ -17,24 +17,29 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Kbd } from "@/components/ui/kbd";
+import { OutputStatus } from "@/constants";
 import { EXAMPLES } from "@/examples";
 
+import { TranslationStatus } from "./components/translation-status";
 import { useToolbar } from "./hooks/use-toolbar";
 
 interface ToolbarProps {
   code: string;
   onCodeChange: (code: string) => void;
-  isTranslating: boolean;
+  status: OutputStatus;
+  durationMs: number | undefined;
   onTranslate: () => void;
 }
 
 export const Toolbar = ({
   code,
-  isTranslating,
+  status,
+  durationMs,
   onCodeChange,
   onTranslate,
 }: ToolbarProps) => {
   const { state, functions } = useToolbar({ code, onCodeChange });
+  const isTranslating = status === OutputStatus.LOADING;
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
@@ -90,29 +95,32 @@ export const Toolbar = ({
         </Button>
       </div>
 
-      <Button
-        size="lg"
-        className="gap-2.5 pr-2 pl-4 font-semibold"
-        disabled={state.isEmpty || isTranslating}
-        aria-busy={isTranslating}
-        onClick={onTranslate}
-      >
-        {isTranslating && (
-          <>
-            <LoaderCircleIcon className="motion-safe:animate-spin" />
-            Транслируем…
-          </>
-        )}
-        {!isTranslating && (
-          <>
-            Транслировать
-            <ArrowRightIcon />
-            <Kbd className="bg-primary-foreground/10 font-mono text-[11px] text-primary-foreground/70">
-              Ctrl ↵
-            </Kbd>
-          </>
-        )}
-      </Button>
+      <div className="flex flex-wrap items-center gap-4">
+        <TranslationStatus status={status} durationMs={durationMs} />
+        <Button
+          size="lg"
+          className="gap-2.5 pr-2 pl-4 font-semibold"
+          disabled={state.isEmpty || isTranslating}
+          aria-busy={isTranslating}
+          onClick={onTranslate}
+        >
+          {isTranslating && (
+            <>
+              <LoaderCircleIcon className="motion-safe:animate-spin" />
+              Транслируем…
+            </>
+          )}
+          {!isTranslating && (
+            <>
+              Транслировать
+              <ArrowRightIcon />
+              <Kbd className="bg-primary-foreground/10 font-mono text-[11px] text-primary-foreground/70">
+                Ctrl ↵
+              </Kbd>
+            </>
+          )}
+        </Button>
+      </div>
     </div>
   );
 };

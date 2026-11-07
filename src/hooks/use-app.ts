@@ -31,8 +31,8 @@ export const useApp = () => {
       code,
       cursor,
       outputStatus,
-      isTranslating: translateMutation.isPending,
       output: translateMutation.data?.output,
+      durationMs: translateMutation.data?.durationMs,
     },
     mutations: { translate: translateMutation },
     functions: {
