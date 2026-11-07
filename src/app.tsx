@@ -19,6 +19,7 @@ export const App = () => {
       <Header />
       <Toolbar
         code={state.code}
+        requestSize={state.requestSize}
         status={state.outputStatus}
         durationMs={state.durationMs}
         errorLine={state.errorPosition?.line}
@@ -30,6 +31,8 @@ export const App = () => {
           <ResizablePanel defaultSize="50%" minSize="25%">
             <SourcePane
               code={state.code}
+              requestSize={state.requestSize}
+              isTooLarge={state.isTooLarge}
               errorMarker={state.errorMarker}
               onEditorMount={functions.handleSourceEditorMount}
               onCodeChange={functions.handleCodeChange}
@@ -43,6 +46,7 @@ export const App = () => {
           />
           <ResizablePanel defaultSize="50%" minSize="25%">
             <OutputPane
+              requestSize={state.requestSize}
               status={state.outputStatus}
               output={state.output}
               errorMessage={state.errorMessage}

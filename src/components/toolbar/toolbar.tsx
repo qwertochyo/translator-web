@@ -25,15 +25,17 @@ import { useToolbar } from "./hooks/use-toolbar";
 
 interface ToolbarProps {
   code: string;
-  onCodeChange: (code: string) => void;
+  requestSize: number;
   status: OutputStatus;
   durationMs: number | undefined;
   errorLine: number | undefined;
+  onCodeChange: (code: string) => void;
   onTranslate: () => void;
 }
 
 export const Toolbar = ({
   code,
+  requestSize,
   status,
   durationMs,
   errorLine,
@@ -42,6 +44,7 @@ export const Toolbar = ({
 }: ToolbarProps) => {
   const { state, functions } = useToolbar({ code, onCodeChange });
   const isTranslating = status === OutputStatus.LOADING;
+  const isTooLarge = status === OutputStatus.TOO_LARGE;
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
@@ -99,6 +102,7 @@ export const Toolbar = ({
 
       <div className="flex flex-wrap items-center gap-4">
         <TranslationStatus
+          requestSize={requestSize}
           status={status}
           durationMs={durationMs}
           errorLine={errorLine}
@@ -106,7 +110,7 @@ export const Toolbar = ({
         <Button
           size="lg"
           className="gap-2.5 pr-2 pl-4 font-semibold"
-          disabled={state.isEmpty || isTranslating}
+          disabled={state.isEmpty || isTranslating || isTooLarge}
           aria-busy={isTranslating}
           onClick={onTranslate}
         >

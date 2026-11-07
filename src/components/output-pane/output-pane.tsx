@@ -10,6 +10,7 @@ import { LoadingState } from "./components/loading-state";
 import { OfflineState } from "./components/offline-state";
 import { ServerErrorState } from "./components/server-error-state";
 import { SyntaxErrorState } from "./components/syntax-error-state";
+import { TooLargeState } from "./components/too-large-state";
 import { useOutputPane } from "./hooks/use-output-pane";
 
 const CodeEditor = lazy(() =>
@@ -19,6 +20,7 @@ const CodeEditor = lazy(() =>
 );
 
 interface OutputPaneProps {
+  requestSize: number;
   status: OutputStatus;
   output: string | undefined;
   errorMessage: string | undefined;
@@ -29,6 +31,7 @@ interface OutputPaneProps {
 }
 
 export const OutputPane = ({
+  requestSize,
   status,
   output,
   errorMessage,
@@ -105,6 +108,9 @@ export const OutputPane = ({
         )}
         {status === OutputStatus.SERVER_ERROR && (
           <ServerErrorState details={errorDetails} onRetry={onRetry} />
+        )}
+        {status === OutputStatus.TOO_LARGE && (
+          <TooLargeState size={requestSize} />
         )}
         {status === OutputStatus.SUCCESS && output !== undefined && (
           <Suspense>

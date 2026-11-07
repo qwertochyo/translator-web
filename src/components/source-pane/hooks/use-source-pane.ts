@@ -1,13 +1,12 @@
 import { MAX_BODY_BYTES } from "@/constants";
 import { formatBytes } from "@/utils/format-bytes";
-import { getByteSize } from "@/utils/get-byte-size";
 
 interface UseSourcePaneParams {
-  code: string;
+  requestSize: number;
 }
 
-export const useSourcePane = ({ code }: UseSourcePaneParams) => {
-  const sizeLabel = `${formatBytes(getByteSize(code))} / ${formatBytes(MAX_BODY_BYTES)}`;
+export const useSourcePane = ({ requestSize }: UseSourcePaneParams) => {
+  const sizeLabel = `${formatBytes(requestSize)} / ${formatBytes(MAX_BODY_BYTES)}`;
 
   return {
     state: { sizeLabel },

@@ -2,11 +2,17 @@ import type { editor } from "monaco-editor";
 
 import { useMemo, useRef, useState } from "react";
 
-import { HttpStatus, INITIAL_CURSOR_POSITION, OutputStatus } from "@/constants";
+import {
+  HttpStatus,
+  INITIAL_CURSOR_POSITION,
+  MAX_BODY_BYTES,
+  OutputStatus,
+} from "@/constants";
 import { useTranslate } from "@/hooks/use-translate";
 import { ApiError, ServerUnavailableError } from "@/api";
 import { parseErrorPosition } from "@/utils/parse-error-position";
 import { byteColumnToCharColumn } from "@/utils/byte-column-to-char-column";
+import { getBodySize } from "@/utils/get-body-size";
 
 const getErrorStatus = (error: Error): OutputStatus => {
   if (error instanceof ServerUnavailableError) {
@@ -30,15 +36,20 @@ export const useApp = () => {
 
   const isEmpty = code.trim().length === 0;
 
+  const requestSize = isEmpty ? 0 : getBodySize(code);
+  const isTooLarge = requestSize > MAX_BODY_BYTES;
+
   const error = translateMutation.error;
 
-  const outputStatus: OutputStatus = translateMutation.isPending
-    ? OutputStatus.LOADING
-    : translateMutation.isSuccess
-      ? OutputStatus.SUCCESS
-      : error
-        ? getErrorStatus(error)
-        : OutputStatus.IDLE;
+  const outputStatus: OutputStatus = isTooLarge
+    ? OutputStatus.TOO_LARGE
+    : translateMutation.isPending
+      ? OutputStatus.LOADING
+      : translateMutation.isSuccess
+        ? OutputStatus.SUCCESS
+        : error
+          ? getErrorStatus(error)
+          : OutputStatus.IDLE;
 
   const errorMessage = error?.message;
   const errorDetails =
@@ -90,7 +101,7 @@ export const useApp = () => {
   };
 
   const handleTranslate = () => {
-    if (isEmpty || translateMutation.isPending) {
+    if (isEmpty || translateMutation.isPending || isTooLarge) {
       return;
     }
 
@@ -102,11 +113,16 @@ export const useApp = () => {
       code,
       cursor,
       outputStatus,
+      requestSize,
+      isTooLarge,
       errorMessage,
       errorDetails,
       errorPosition,
       errorMarker,
-      output: translateMutation.data?.output,
+      output:
+        outputStatus === OutputStatus.SUCCESS
+          ? translateMutation.data?.output
+          : undefined,
       durationMs: translateMutation.data?.durationMs,
     },
     mutations: { translate: translateMutation },

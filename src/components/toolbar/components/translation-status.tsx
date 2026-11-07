@@ -1,13 +1,19 @@
 import { cva } from "class-variance-authority";
 
-import { OutputStatus } from "@/constants";
+import { MAX_BODY_BYTES, OutputStatus } from "@/constants";
+import { formatBytes } from "@/utils/format-bytes";
 import { formatDuration } from "@/utils/format-duration";
 
 const getStatusLabel = ({
+  requestSize,
   status,
   durationMs,
   errorLine,
 }: TranslationStatusProps) => {
+  if (status === OutputStatus.TOO_LARGE) {
+    return `Больше лимита на ${formatBytes(requestSize - MAX_BODY_BYTES)}`;
+  }
+
   if (status === OutputStatus.SUCCESS && durationMs !== undefined) {
     return `Готово за ${formatDuration(durationMs)}`;
   }
@@ -38,6 +44,7 @@ const translationStatusVariants = cva("flex items-center gap-2 text-[13px]", {
       [OutputStatus.SYNTAX_ERROR]: "text-destructive",
       [OutputStatus.OFFLINE]: "text-destructive",
       [OutputStatus.SERVER_ERROR]: "text-destructive",
+      [OutputStatus.TOO_LARGE]: "text-warning",
     },
   },
 });
@@ -51,11 +58,13 @@ const statusDotVariants = cva("size-[7px] rounded-full", {
       [OutputStatus.SYNTAX_ERROR]: "bg-destructive",
       [OutputStatus.OFFLINE]: "bg-destructive",
       [OutputStatus.SERVER_ERROR]: "bg-destructive",
+      [OutputStatus.TOO_LARGE]: "bg-warning",
     },
   },
 });
 
 interface TranslationStatusProps {
+  requestSize: number;
   status: OutputStatus;
   durationMs: number | undefined;
   errorLine: number | undefined;

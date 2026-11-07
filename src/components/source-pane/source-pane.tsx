@@ -1,9 +1,11 @@
 import type { editor } from "monaco-editor";
 
-import { CircleAlertIcon } from "lucide-react";
+import { CircleAlertIcon, TriangleAlertIcon } from "lucide-react";
 import { lazy, Suspense } from "react";
 
 import type { CursorPosition, EditorMarker } from "@/constants";
+
+import { cn } from "@/utils/cn";
 
 import { useSourcePane } from "./hooks/use-source-pane";
 
@@ -15,22 +17,26 @@ const CodeEditor = lazy(() =>
 
 interface SourcePaneProps {
   code: string;
+  requestSize: number;
+  isTooLarge: boolean;
+  errorMarker: EditorMarker | null;
   onCodeChange: (value: string) => void;
   onCursorChange: (position: CursorPosition) => void;
   onTranslate: () => void;
-  errorMarker: EditorMarker | null;
   onEditorMount: (editor: editor.IStandaloneCodeEditor) => void;
 }
 
 export const SourcePane = ({
   code,
+  requestSize,
+  isTooLarge,
+  errorMarker,
   onCodeChange,
   onCursorChange,
   onTranslate,
-  errorMarker,
   onEditorMount,
 }: SourcePaneProps) => {
-  const { state } = useSourcePane({ code });
+  const { state } = useSourcePane({ requestSize });
 
   return (
     <section
@@ -51,7 +57,15 @@ export const SourcePane = ({
               ошибка
             </span>
           )}
-          <span className="font-mono text-xs text-muted-foreground">
+          <span
+            className={cn(
+              "flex items-center gap-1.5 font-mono text-xs text-muted-foreground",
+              isTooLarge && "font-semibold text-warning",
+            )}
+          >
+            {isTooLarge && (
+              <TriangleAlertIcon aria-hidden="true" className="size-3.5" />
+            )}
             {state.sizeLabel}
           </span>
         </div>

@@ -43,6 +43,7 @@ export const OutputStatus = {
   SYNTAX_ERROR: "syntax-error",
   OFFLINE: "offline",
   SERVER_ERROR: "server-error",
+  TOO_LARGE: "too-large",
 } as const;
 export type OutputStatus = (typeof OutputStatus)[keyof typeof OutputStatus];
 
