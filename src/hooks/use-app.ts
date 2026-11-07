@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { INITIAL_CURSOR_POSITION } from "@/constants";
+import { INITIAL_CURSOR_POSITION, OutputStatus } from "@/constants";
 import { useTranslate } from "@/hooks/use-translate";
 
 export const useApp = () => {
@@ -9,6 +9,14 @@ export const useApp = () => {
   const translateMutation = useTranslate();
 
   const isEmpty = code.trim().length === 0;
+
+  const outputStatus: OutputStatus = translateMutation.isPending
+    ? OutputStatus.LOADING
+    : translateMutation.isSuccess
+      ? OutputStatus.SUCCESS
+      : translateMutation.isError
+        ? OutputStatus.ERROR
+        : OutputStatus.IDLE;
 
   const handleTranslate = () => {
     if (isEmpty || translateMutation.isPending) {
@@ -19,7 +27,13 @@ export const useApp = () => {
   };
 
   return {
-    state: { code, cursor, output: translateMutation.data?.output },
+    state: {
+      code,
+      cursor,
+      outputStatus,
+      isTranslating: translateMutation.isPending,
+      output: translateMutation.data?.output,
+    },
     mutations: { translate: translateMutation },
     functions: {
       handleCodeChange: setCode,

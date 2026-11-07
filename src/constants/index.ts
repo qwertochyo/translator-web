@@ -19,3 +19,12 @@ export interface CursorPosition {
 }
 
 export const INITIAL_CURSOR_POSITION: CursorPosition = { line: 1, column: 1 };
+
+export const OutputStatus = {
+  IDLE: "idle",
+  LOADING: "loading",
+  SUCCESS: "success",
+  ERROR: "error",
+} as const;
+export type OutputStatus = (typeof OutputStatus)[keyof typeof OutputStatus];
+

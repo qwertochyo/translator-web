@@ -112,3 +112,16 @@
     @apply font-sans;
   }
 }
+
+@theme {
+  --animate-progress: progress 1.4s ease-in-out infinite;
+
+  @keyframes progress {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(340%);
+    }
+  }
+}

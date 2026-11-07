@@ -18,6 +18,7 @@ export const App = () => {
       <Header />
       <Toolbar
         code={state.code}
+        isTranslating={state.isTranslating}
         onCodeChange={functions.handleCodeChange}
         onTranslate={functions.handleTranslate}
       />
@@ -36,7 +37,7 @@ export const App = () => {
             className="w-3 bg-transparent [&>div]:h-10 [&>div]:w-1.5 [&>div]:rounded-md [&>div]:border [&>div]:border-input"
           />
           <ResizablePanel defaultSize="50%" minSize="25%">
-            <OutputPane output={state.output} />
+            <OutputPane status={state.outputStatus} output={state.output} />
           </ResizablePanel>
         </ResizablePanelGroup>
       </main>

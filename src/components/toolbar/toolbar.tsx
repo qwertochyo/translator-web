@@ -3,6 +3,7 @@ import {
   BookOpenIcon,
   ChevronDownIcon,
   FileCodeIcon,
+  LoaderCircleIcon,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -23,10 +24,16 @@ import { useToolbar } from "./hooks/use-toolbar";
 interface ToolbarProps {
   code: string;
   onCodeChange: (code: string) => void;
+  isTranslating: boolean;
   onTranslate: () => void;
 }
 
-export const Toolbar = ({ code, onCodeChange, onTranslate }: ToolbarProps) => {
+export const Toolbar = ({
+  code,
+  isTranslating,
+  onCodeChange,
+  onTranslate,
+}: ToolbarProps) => {
   const { state, functions } = useToolbar({ code, onCodeChange });
 
   return (
@@ -86,14 +93,25 @@ export const Toolbar = ({ code, onCodeChange, onTranslate }: ToolbarProps) => {
       <Button
         size="lg"
         className="gap-2.5 pr-2 pl-4 font-semibold"
-        disabled={state.isEmpty}
+        disabled={state.isEmpty || isTranslating}
+        aria-busy={isTranslating}
         onClick={onTranslate}
       >
-        Транслировать
-        <ArrowRightIcon />
-        <Kbd className="bg-primary-foreground/10 font-mono text-[11px] text-primary-foreground/70">
-          Ctrl ↵
-        </Kbd>
+        {isTranslating && (
+          <>
+            <LoaderCircleIcon className="motion-safe:animate-spin" />
+            Транслируем…
+          </>
+        )}
+        {!isTranslating && (
+          <>
+            Транслировать
+            <ArrowRightIcon />
+            <Kbd className="bg-primary-foreground/10 font-mono text-[11px] text-primary-foreground/70">
+              Ctrl ↵
+            </Kbd>
+          </>
+        )}
       </Button>
     </div>
   );

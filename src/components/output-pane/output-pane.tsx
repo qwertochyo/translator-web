@@ -2,6 +2,10 @@ import { lazy, Suspense } from "react";
 import { CopyIcon, DownloadIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { OutputStatus } from "@/constants";
+
+import { EmptyState } from "./components/empty-state";
+import { LoadingState } from "./components/loading-state";
 
 const CodeEditor = lazy(() =>
   import("@/components/code-editor").then((module) => ({
@@ -10,10 +14,11 @@ const CodeEditor = lazy(() =>
 );
 
 interface OutputPaneProps {
+  status: OutputStatus;
   output: string | undefined;
 }
 
-export const OutputPane = ({ output }: OutputPaneProps) => (
+export const OutputPane = ({ status, output }: OutputPaneProps) => (
   <section
     aria-label="Результат на C"
     className="flex h-full flex-col overflow-hidden rounded-xl border bg-card"
@@ -37,7 +42,9 @@ export const OutputPane = ({ output }: OutputPaneProps) => (
       </div>
     </div>
     <div className="min-h-0 flex-1">
-      {output !== undefined && (
+      {status === OutputStatus.IDLE && <EmptyState />}
+      {status === OutputStatus.LOADING && <LoadingState />}
+      {status === OutputStatus.SUCCESS && output !== undefined && (
         <Suspense>
           <CodeEditor language="c" value={output} readOnly />
         </Suspense>
