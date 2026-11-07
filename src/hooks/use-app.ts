@@ -30,15 +30,20 @@ export const useApp = () => {
 
   const isEmpty = code.trim().length === 0;
 
+  const error = translateMutation.error;
+
   const outputStatus: OutputStatus = translateMutation.isPending
     ? OutputStatus.LOADING
     : translateMutation.isSuccess
       ? OutputStatus.SUCCESS
-      : translateMutation.error
-        ? getErrorStatus(translateMutation.error)
+      : error
+        ? getErrorStatus(error)
         : OutputStatus.IDLE;
 
-  const errorMessage = translateMutation.error?.message;
+  const errorMessage = error?.message;
+  const errorDetails =
+    error instanceof ApiError ? `${error.status} · ${error.code}` : undefined;
+
   const errorPosition = useMemo(
     () =>
       outputStatus === OutputStatus.SYNTAX_ERROR && errorMessage
@@ -98,6 +103,7 @@ export const useApp = () => {
       cursor,
       outputStatus,
       errorMessage,
+      errorDetails,
       errorPosition,
       errorMarker,
       output: translateMutation.data?.output,

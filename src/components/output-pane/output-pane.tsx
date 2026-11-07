@@ -7,8 +7,10 @@ import { cn } from "@/utils/cn";
 
 import { EmptyState } from "./components/empty-state";
 import { LoadingState } from "./components/loading-state";
-import { useOutputPane } from "./hooks/use-output-pane";
+import { OfflineState } from "./components/offline-state";
+import { ServerErrorState } from "./components/server-error-state";
 import { SyntaxErrorState } from "./components/syntax-error-state";
+import { useOutputPane } from "./hooks/use-output-pane";
 
 const CodeEditor = lazy(() =>
   import("@/components/code-editor").then((module) => ({
@@ -21,7 +23,9 @@ interface OutputPaneProps {
   output: string | undefined;
   errorMessage: string | undefined;
   errorLine: number | undefined;
+  errorDetails: string | undefined;
   onGoToError: () => void;
+  onRetry: () => void;
 }
 
 export const OutputPane = ({
@@ -29,7 +33,9 @@ export const OutputPane = ({
   output,
   errorMessage,
   errorLine,
+  errorDetails,
   onGoToError,
+  onRetry,
 }: OutputPaneProps) => {
   const { state, functions } = useOutputPane({ output });
 
@@ -90,6 +96,15 @@ export const OutputPane = ({
             line={errorLine}
             onGoToLine={onGoToError}
           />
+        )}
+        {status === OutputStatus.OFFLINE && (
+          <OfflineState
+            onCopyCommand={functions.handleCopyCommand}
+            onRetry={onRetry}
+          />
+        )}
+        {status === OutputStatus.SERVER_ERROR && (
+          <ServerErrorState details={errorDetails} onRetry={onRetry} />
         )}
         {status === OutputStatus.SUCCESS && output !== undefined && (
           <Suspense>

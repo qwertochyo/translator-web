@@ -47,7 +47,9 @@ export const App = () => {
               output={state.output}
               errorMessage={state.errorMessage}
               errorLine={state.errorPosition?.line}
+              errorDetails={state.errorDetails}
               onGoToError={functions.handleGoToError}
+              onRetry={functions.handleTranslate}
             />
           </ResizablePanel>
         </ResizablePanelGroup>

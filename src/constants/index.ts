@@ -6,6 +6,8 @@ export const REPOSITORY_URL = "https://github.com/deadsnxcks/translator-ccp-c";
 
 export const SERVER_ADDRESS = "localhost:8080";
 
+export const START_SERVER_COMMAND = "docker compose up --build";
+
 export const INITIAL_CURSOR_POSITION: CursorPosition = { line: 1, column: 1 };
 
 export const MIN_LOADING_MS = 1000;

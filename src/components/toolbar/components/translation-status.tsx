@@ -18,6 +18,14 @@ const getStatusLabel = ({
       : `Ошибка в строке ${errorLine}`;
   }
 
+  if (status === OutputStatus.OFFLINE) {
+    return "Нет связи с сервером";
+  }
+
+  if (status === OutputStatus.SERVER_ERROR) {
+    return "Сбой сервера";
+  }
+
   return null;
 };
 
