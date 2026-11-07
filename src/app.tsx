@@ -25,7 +25,7 @@ export const App = () => {
       <main className="min-h-0 flex-1 px-4 pb-4">
         <ResizablePanelGroup>
           <ResizablePanel defaultSize="50%" minSize="25%">
-            <SourcePane code={code} />
+            <SourcePane code={code} onCodeChange={setCode} />
           </ResizablePanel>
           <ResizableHandle
             withHandle

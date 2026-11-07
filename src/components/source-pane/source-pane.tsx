@@ -1,10 +1,19 @@
+import { lazy, Suspense } from "react";
+
 import { useSourcePane } from "./hooks/use-source-pane";
+
+const CodeEditor = lazy(() =>
+  import("@/components/code-editor").then((module) => ({
+    default: module.CodeEditor,
+  })),
+);
 
 interface SourcePaneProps {
   code: string;
+  onCodeChange: (value: string) => void;
 }
 
-export const SourcePane = ({ code }: SourcePaneProps) => {
+export const SourcePane = ({ code, onCodeChange }: SourcePaneProps) => {
   const { state } = useSourcePane({ code });
 
   return (
@@ -23,7 +32,11 @@ export const SourcePane = ({ code }: SourcePaneProps) => {
           {state.sizeLabel}
         </span>
       </div>
-      <div className="flex-1" />
+      <div className="min-h-0 flex-1">
+        <Suspense>
+          <CodeEditor language="cpp" value={code} onChange={onCodeChange} />
+        </Suspense>
+      </div>
     </section>
   );
 };
