@@ -20,12 +20,16 @@ interface OutputPaneProps {
   status: OutputStatus;
   output: string | undefined;
   errorMessage: string | undefined;
+  errorLine: number | undefined;
+  onGoToError: () => void;
 }
 
 export const OutputPane = ({
   status,
   output,
   errorMessage,
+  errorLine,
+  onGoToError,
 }: OutputPaneProps) => {
   const { state, functions } = useOutputPane({ output });
 
@@ -81,7 +85,11 @@ export const OutputPane = ({
         {status === OutputStatus.IDLE && <EmptyState />}
         {status === OutputStatus.LOADING && <LoadingState />}
         {status === OutputStatus.SYNTAX_ERROR && errorMessage && (
-          <SyntaxErrorState message={errorMessage} />
+          <SyntaxErrorState
+            message={errorMessage}
+            line={errorLine}
+            onGoToLine={onGoToError}
+          />
         )}
         {status === OutputStatus.SUCCESS && output !== undefined && (
           <Suspense>

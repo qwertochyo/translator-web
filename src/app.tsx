@@ -30,6 +30,8 @@ export const App = () => {
           <ResizablePanel defaultSize="50%" minSize="25%">
             <SourcePane
               code={state.code}
+              errorMarker={state.errorMarker}
+              onEditorMount={functions.handleSourceEditorMount}
               onCodeChange={functions.handleCodeChange}
               onCursorChange={functions.handleCursorChange}
               onTranslate={functions.handleTranslate}
@@ -44,6 +46,8 @@ export const App = () => {
               status={state.outputStatus}
               output={state.output}
               errorMessage={state.errorMessage}
+              errorLine={state.errorPosition?.line}
+              onGoToError={functions.handleGoToError}
             />
           </ResizablePanel>
         </ResizablePanelGroup>

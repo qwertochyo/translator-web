@@ -6,19 +6,29 @@ export const REPOSITORY_URL = "https://github.com/deadsnxcks/translator-ccp-c";
 
 export const SERVER_ADDRESS = "localhost:8080";
 
-export const ServerStatus = {
-  CHECKING: "checking",
-  ONLINE: "online",
-  OFFLINE: "offline",
-} as const;
-export type ServerStatus = (typeof ServerStatus)[keyof typeof ServerStatus];
+export const INITIAL_CURSOR_POSITION: CursorPosition = { line: 1, column: 1 };
+
+export interface EditorMarker {
+  line: number;
+  column: number;
+  message: string;
+}
 
 export interface CursorPosition {
   line: number;
   column: number;
 }
 
-export const INITIAL_CURSOR_POSITION: CursorPosition = { line: 1, column: 1 };
+export const HttpStatus = {
+  UNPROCESSABLE_ENTITY: 422,
+} as const;
+
+export const ServerStatus = {
+  CHECKING: "checking",
+  ONLINE: "online",
+  OFFLINE: "offline",
+} as const;
+export type ServerStatus = (typeof ServerStatus)[keyof typeof ServerStatus];
 
 export const OutputStatus = {
   IDLE: "idle",
@@ -35,7 +45,3 @@ export const ToastType = {
   ERROR: "error",
 } as const;
 export type ToastType = (typeof ToastType)[keyof typeof ToastType];
-
-export const HttpStatus = {
-  UNPROCESSABLE_ENTITY: 422,
-} as const;

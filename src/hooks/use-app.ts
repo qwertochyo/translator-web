@@ -1,9 +1,12 @@
-import { useState } from "react";
+import type { editor } from "monaco-editor";
+
+import { useMemo, useRef, useState } from "react";
 
 import { HttpStatus, INITIAL_CURSOR_POSITION, OutputStatus } from "@/constants";
 import { useTranslate } from "@/hooks/use-translate";
 import { ApiError, ServerUnavailableError } from "@/api";
 import { parseErrorPosition } from "@/utils/parse-error-position";
+import { byteColumnToCharColumn } from "@/utils/byte-column-to-char-column";
 
 const getErrorStatus = (error: Error): OutputStatus => {
   if (error instanceof ServerUnavailableError) {
@@ -36,10 +39,50 @@ export const useApp = () => {
         : OutputStatus.IDLE;
 
   const errorMessage = translateMutation.error?.message;
-  const errorPosition =
-    outputStatus === OutputStatus.SYNTAX_ERROR && errorMessage
-      ? parseErrorPosition(errorMessage)
-      : null;
+  const errorPosition = useMemo(
+    () =>
+      outputStatus === OutputStatus.SYNTAX_ERROR && errorMessage
+        ? parseErrorPosition(errorMessage)
+        : null,
+    [outputStatus, errorMessage],
+  );
+
+  const translatedCode = translateMutation.variables;
+  const errorMarker = useMemo(() => {
+    if (!errorPosition || translatedCode === undefined) {
+      return null;
+    }
+
+    const lineText = translatedCode.split("\n")[errorPosition.line - 1] ?? "";
+
+    return {
+      line: errorPosition.line,
+      column: byteColumnToCharColumn(lineText, errorPosition.byteColumn),
+      message: errorPosition.text,
+    };
+  }, [errorPosition, translatedCode]);
+
+  const sourceEditorRef = useRef<editor.IStandaloneCodeEditor | null>(null);
+
+  const handleSourceEditorMount = (
+    editorInstance: editor.IStandaloneCodeEditor,
+  ) => {
+    sourceEditorRef.current = editorInstance;
+  };
+
+  const handleGoToError = () => {
+    const editorInstance = sourceEditorRef.current;
+    if (!editorInstance || !errorMarker) {
+      return;
+    }
+
+    editorInstance.revealLineInCenter(errorMarker.line);
+    editorInstance.setPosition({
+      lineNumber: errorMarker.line,
+      column: errorMarker.column,
+    });
+    editorInstance.focus();
+  };
 
   const handleTranslate = () => {
     if (isEmpty || translateMutation.isPending) {
@@ -56,6 +99,7 @@ export const useApp = () => {
       outputStatus,
       errorMessage,
       errorPosition,
+      errorMarker,
       output: translateMutation.data?.output,
       durationMs: translateMutation.data?.durationMs,
     },
@@ -64,6 +108,8 @@ export const useApp = () => {
       handleCodeChange: setCode,
       handleCursorChange: setCursor,
       handleTranslate,
+      handleSourceEditorMount,
+      handleGoToError,
     },
   };
 };

@@ -33,6 +33,7 @@ monaco.editor.defineTheme(MonacoTheme.DARK, {
     "editor.lineHighlightBorder": "#00000000",
     "editorCursor.foreground": "#38bdf8",
     "editor.selectionBackground": "#38bdf833",
+    "editorError.foreground": "#f87171",
   },
 });
 
@@ -55,6 +56,7 @@ monaco.editor.defineTheme(MonacoTheme.LIGHT, {
     "editor.lineHighlightBorder": "#00000000",
     "editorCursor.foreground": "#0284c7",
     "editor.selectionBackground": "#0284c726",
+    "editorError.foreground": "#dc2626",
   },
 });
 

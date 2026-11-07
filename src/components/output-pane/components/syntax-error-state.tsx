@@ -6,9 +6,15 @@ import { ShortcutHint } from "./shortcut-hint";
 
 interface SyntaxErrorStateProps {
   message: string;
+  line: number | undefined;
+  onGoToLine: () => void;
 }
 
-export const SyntaxErrorState = ({ message }: SyntaxErrorStateProps) => {
+export const SyntaxErrorState = ({
+  message,
+  line,
+  onGoToLine,
+}: SyntaxErrorStateProps) => {
   return (
     <div className="flex flex-col gap-4 p-5">
       <div
@@ -25,6 +31,12 @@ export const SyntaxErrorState = ({ message }: SyntaxErrorStateProps) => {
             {message}
           </span>
           <div className="mt-2 flex flex-wrap items-center gap-2">
+            {line !== undefined && (
+              <Button variant="outline" size="sm" onClick={onGoToLine}>
+                Перейти к строке {line}
+              </Button>
+            )}
+
             <Button variant="ghost" size="sm" className="text-soft">
               <BookOpenIcon />
               Что поддерживается

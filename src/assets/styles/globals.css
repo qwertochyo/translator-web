@@ -120,8 +120,18 @@
     from {
       transform: translateX(-100%);
     }
+
     to {
       transform: translateX(340%);
     }
   }
+}
+
+.monaco-editor .error-line {
+  background-color: color-mix(in oklab, var(--destructive) 10%, transparent);
+}
+
+.monaco-editor .error-line-number {
+  color: var(--destructive) !important;
+  font-weight: 700;
 }

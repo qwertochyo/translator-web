@@ -1,6 +1,9 @@
+import type { editor } from "monaco-editor";
+
+import { CircleAlertIcon } from "lucide-react";
 import { lazy, Suspense } from "react";
 
-import type { CursorPosition } from "@/constants";
+import type { CursorPosition, EditorMarker } from "@/constants";
 
 import { useSourcePane } from "./hooks/use-source-pane";
 
@@ -15,6 +18,8 @@ interface SourcePaneProps {
   onCodeChange: (value: string) => void;
   onCursorChange: (position: CursorPosition) => void;
   onTranslate: () => void;
+  errorMarker: EditorMarker | null;
+  onEditorMount: (editor: editor.IStandaloneCodeEditor) => void;
 }
 
 export const SourcePane = ({
@@ -22,6 +27,8 @@ export const SourcePane = ({
   onCodeChange,
   onCursorChange,
   onTranslate,
+  errorMarker,
+  onEditorMount,
 }: SourcePaneProps) => {
   const { state } = useSourcePane({ code });
 
@@ -37,9 +44,17 @@ export const SourcePane = ({
           </span>
           <span className="font-mono text-soft">main.cpp</span>
         </div>
-        <span className="font-mono text-xs text-muted-foreground">
-          {state.sizeLabel}
-        </span>
+        <div className="flex items-center gap-3.5">
+          {errorMarker && (
+            <span className="flex items-center gap-1.5 text-xs text-destructive">
+              <CircleAlertIcon aria-hidden="true" className="size-3.5" />1
+              ошибка
+            </span>
+          )}
+          <span className="font-mono text-xs text-muted-foreground">
+            {state.sizeLabel}
+          </span>
+        </div>
       </div>
       <div className="min-h-0 flex-1">
         <Suspense>
@@ -49,6 +64,8 @@ export const SourcePane = ({
             onChange={onCodeChange}
             onCursorChange={onCursorChange}
             onSubmit={onTranslate}
+            marker={errorMarker}
+            onEditorMount={onEditorMount}
           />
         </Suspense>
       </div>

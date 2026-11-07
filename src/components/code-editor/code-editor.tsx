@@ -2,7 +2,7 @@ import type { editor } from "monaco-editor";
 
 import { Editor } from "@monaco-editor/react";
 
-import type { CursorPosition } from "@/constants";
+import type { CursorPosition, EditorMarker } from "@/constants";
 
 import { EDITOR_FONT_FAMILY, MonacoTheme } from "@/lib/monaco";
 
@@ -32,20 +32,29 @@ interface CodeEditorProps {
   language: string;
   value: string;
   readOnly?: boolean;
+  marker?: EditorMarker | null;
   onChange?: (value: string) => void;
   onCursorChange?: (position: CursorPosition) => void;
   onSubmit?: () => void;
+  onEditorMount?: (editor: editor.IStandaloneCodeEditor) => void;
 }
 
 export const CodeEditor = ({
   language,
   value,
   readOnly = false,
+  marker,
   onChange,
   onCursorChange,
   onSubmit,
+  onEditorMount,
 }: CodeEditorProps) => {
-  const { functions } = useCodeEditor({ onCursorChange, onSubmit });
+  const { functions } = useCodeEditor({
+    marker,
+    onCursorChange,
+    onSubmit,
+    onEditorMount,
+  });
 
   return (
     <Editor
