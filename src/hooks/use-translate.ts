@@ -1,8 +1,8 @@
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { postTranslate } from "@/api";
 import { wait } from "@/utils/wait";
-import { MIN_LOADING_MS } from "@/constants";
+import { HEALTH_QUERY_KEY, MIN_LOADING_MS } from "@/constants";
 
 export interface TranslateResult {
   output: string;
@@ -21,7 +21,12 @@ const translate = async (code: string): Promise<TranslateResult> => {
 };
 
 export const useTranslate = () => {
+  const queryClient = useQueryClient();
+
   return useMutation({
     mutationFn: translate,
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: HEALTH_QUERY_KEY });
+    },
   });
 };

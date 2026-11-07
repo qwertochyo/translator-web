@@ -2,6 +2,8 @@ export const MAX_BODY_BYTES = 64 * 1024;
 
 export const HEALTH_REFETCH_INTERVAL_MS = 10 * 1000;
 
+export const HEALTH_QUERY_KEY = ["health"] as const;
+
 export const REPOSITORY_URL = "https://github.com/deadsnxcks/translator-ccp-c";
 
 export const SERVER_ADDRESS = "localhost:8080";
