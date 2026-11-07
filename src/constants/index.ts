@@ -24,7 +24,9 @@ export const OutputStatus = {
   IDLE: "idle",
   LOADING: "loading",
   SUCCESS: "success",
-  ERROR: "error",
+  SYNTAX_ERROR: "syntax-error",
+  OFFLINE: "offline",
+  SERVER_ERROR: "server-error",
 } as const;
 export type OutputStatus = (typeof OutputStatus)[keyof typeof OutputStatus];
 
@@ -33,3 +35,7 @@ export const ToastType = {
   ERROR: "error",
 } as const;
 export type ToastType = (typeof ToastType)[keyof typeof ToastType];
+
+export const HttpStatus = {
+  UNPROCESSABLE_ENTITY: 422,
+} as const;

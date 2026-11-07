@@ -1,7 +1,24 @@
 import { useState } from "react";
 
-import { INITIAL_CURSOR_POSITION, OutputStatus } from "@/constants";
+import { HttpStatus, INITIAL_CURSOR_POSITION, OutputStatus } from "@/constants";
 import { useTranslate } from "@/hooks/use-translate";
+import { ApiError, ServerUnavailableError } from "@/api";
+import { parseErrorPosition } from "@/utils/parse-error-position";
+
+const getErrorStatus = (error: Error): OutputStatus => {
+  if (error instanceof ServerUnavailableError) {
+    return OutputStatus.OFFLINE;
+  }
+
+  if (
+    error instanceof ApiError &&
+    error.status === HttpStatus.UNPROCESSABLE_ENTITY
+  ) {
+    return OutputStatus.SYNTAX_ERROR;
+  }
+
+  return OutputStatus.SERVER_ERROR;
+};
 
 export const useApp = () => {
   const [code, setCode] = useState("");
@@ -14,9 +31,15 @@ export const useApp = () => {
     ? OutputStatus.LOADING
     : translateMutation.isSuccess
       ? OutputStatus.SUCCESS
-      : translateMutation.isError
-        ? OutputStatus.ERROR
+      : translateMutation.error
+        ? getErrorStatus(translateMutation.error)
         : OutputStatus.IDLE;
+
+  const errorMessage = translateMutation.error?.message;
+  const errorPosition =
+    outputStatus === OutputStatus.SYNTAX_ERROR && errorMessage
+      ? parseErrorPosition(errorMessage)
+      : null;
 
   const handleTranslate = () => {
     if (isEmpty || translateMutation.isPending) {
@@ -31,6 +54,8 @@ export const useApp = () => {
       code,
       cursor,
       outputStatus,
+      errorMessage,
+      errorPosition,
       output: translateMutation.data?.output,
       durationMs: translateMutation.data?.durationMs,
     },

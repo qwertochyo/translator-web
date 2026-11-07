@@ -1,10 +1,8 @@
 import { ArrowRightIcon, FileCodeIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Kbd } from "@/components/ui/kbd";
 
-const KBD_CLASS_NAME =
-  "h-auto border border-b-2 border-input px-1.5 py-px font-mono text-soft";
+import { ShortcutHint } from "./shortcut-hint";
 
 export const EmptyState = () => (
   <div className="flex h-full items-center justify-center p-8">
@@ -16,14 +14,12 @@ export const EmptyState = () => (
         <FileCodeIcon className="size-5" />
       </div>
       <h2 className="mt-1 text-base font-semibold">Здесь появится код на C</h2>
-      <p className="leading-[22px] text-pretty text-muted-foreground">
+      <p className="leading-5.5 text-pretty text-muted-foreground">
         Вставьте программу слева или выберите пример, затем нажмите
         «Транслировать».
       </p>
       <div className="mt-1 flex items-center gap-1.5 text-[13px] text-muted-foreground">
-        <Kbd className={KBD_CLASS_NAME}>Ctrl</Kbd>
-        <span>+</span>
-        <Kbd className={KBD_CLASS_NAME}>Enter</Kbd>
+        <ShortcutHint />
       </div>
       <Button
         variant="ghost"

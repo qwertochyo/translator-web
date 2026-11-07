@@ -21,6 +21,7 @@ export const App = () => {
         code={state.code}
         status={state.outputStatus}
         durationMs={state.durationMs}
+        errorLine={state.errorPosition?.line}
         onCodeChange={functions.handleCodeChange}
         onTranslate={functions.handleTranslate}
       />
@@ -39,7 +40,11 @@ export const App = () => {
             className="w-3 bg-transparent [&>div]:h-10 [&>div]:w-1.5 [&>div]:rounded-md [&>div]:border [&>div]:border-input"
           />
           <ResizablePanel defaultSize="50%" minSize="25%">
-            <OutputPane status={state.outputStatus} output={state.output} />
+            <OutputPane
+              status={state.outputStatus}
+              output={state.output}
+              errorMessage={state.errorMessage}
+            />
           </ResizablePanel>
         </ResizablePanelGroup>
       </main>

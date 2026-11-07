@@ -8,6 +8,7 @@ import { cn } from "@/utils/cn";
 import { EmptyState } from "./components/empty-state";
 import { LoadingState } from "./components/loading-state";
 import { useOutputPane } from "./hooks/use-output-pane";
+import { SyntaxErrorState } from "./components/syntax-error-state";
 
 const CodeEditor = lazy(() =>
   import("@/components/code-editor").then((module) => ({
@@ -18,9 +19,14 @@ const CodeEditor = lazy(() =>
 interface OutputPaneProps {
   status: OutputStatus;
   output: string | undefined;
+  errorMessage: string | undefined;
 }
 
-export const OutputPane = ({ status, output }: OutputPaneProps) => {
+export const OutputPane = ({
+  status,
+  output,
+  errorMessage,
+}: OutputPaneProps) => {
   const { state, functions } = useOutputPane({ output });
 
   return (
@@ -74,6 +80,9 @@ export const OutputPane = ({ status, output }: OutputPaneProps) => {
       <div className="min-h-0 flex-1">
         {status === OutputStatus.IDLE && <EmptyState />}
         {status === OutputStatus.LOADING && <LoadingState />}
+        {status === OutputStatus.SYNTAX_ERROR && errorMessage && (
+          <SyntaxErrorState message={errorMessage} />
+        )}
         {status === OutputStatus.SUCCESS && output !== undefined && (
           <Suspense>
             <CodeEditor language="c" value={output} readOnly />

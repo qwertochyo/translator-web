@@ -28,6 +28,7 @@ interface ToolbarProps {
   onCodeChange: (code: string) => void;
   status: OutputStatus;
   durationMs: number | undefined;
+  errorLine: number | undefined;
   onTranslate: () => void;
 }
 
@@ -35,6 +36,7 @@ export const Toolbar = ({
   code,
   status,
   durationMs,
+  errorLine,
   onCodeChange,
   onTranslate,
 }: ToolbarProps) => {
@@ -96,7 +98,11 @@ export const Toolbar = ({
       </div>
 
       <div className="flex flex-wrap items-center gap-4">
-        <TranslationStatus status={status} durationMs={durationMs} />
+        <TranslationStatus
+          status={status}
+          durationMs={durationMs}
+          errorLine={errorLine}
+        />
         <Button
           size="lg"
           className="gap-2.5 pr-2 pl-4 font-semibold"
