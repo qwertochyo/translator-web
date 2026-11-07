@@ -27,6 +27,8 @@ export const App = () => {
             <SourcePane
               code={state.code}
               onCodeChange={functions.handleCodeChange}
+              onCursorChange={functions.handleCursorChange}
+              onTranslate={functions.handleTranslate}
             />
           </ResizablePanel>
           <ResizableHandle
@@ -38,7 +40,7 @@ export const App = () => {
           </ResizablePanel>
         </ResizablePanelGroup>
       </main>
-      <StatusBar line={1} column={1} />
+      <StatusBar line={state.cursor.line} column={state.cursor.column} />
     </div>
   );
 };

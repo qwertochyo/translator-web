@@ -12,3 +12,10 @@ export const ServerStatus = {
   OFFLINE: "offline",
 } as const;
 export type ServerStatus = (typeof ServerStatus)[keyof typeof ServerStatus];
+
+export interface CursorPosition {
+  line: number;
+  column: number;
+}
+
+export const INITIAL_CURSOR_POSITION: CursorPosition = { line: 1, column: 1 };

@@ -2,7 +2,11 @@ import type { editor } from "monaco-editor";
 
 import { Editor } from "@monaco-editor/react";
 
+import type { CursorPosition } from "@/constants";
+
 import { EDITOR_FONT_FAMILY, MonacoTheme } from "@/lib/monaco";
+
+import { useCodeEditor } from "./hooks/use-code-editor";
 
 const EDITOR_OPTIONS: editor.IStandaloneEditorConstructionOptions = {
   automaticLayout: true,
@@ -29,6 +33,8 @@ interface CodeEditorProps {
   value: string;
   readOnly?: boolean;
   onChange?: (value: string) => void;
+  onCursorChange?: (position: CursorPosition) => void;
+  onSubmit?: () => void;
 }
 
 export const CodeEditor = ({
@@ -36,12 +42,19 @@ export const CodeEditor = ({
   value,
   readOnly = false,
   onChange,
-}: CodeEditorProps) => (
-  <Editor
-    language={language}
-    theme={MonacoTheme.DARK}
-    value={value}
-    onChange={(nextValue) => onChange?.(nextValue ?? "")}
-    options={readOnly ? READ_ONLY_EDITOR_OPTIONS : EDITOR_OPTIONS}
-  />
-);
+  onCursorChange,
+  onSubmit,
+}: CodeEditorProps) => {
+  const { functions } = useCodeEditor({ onCursorChange, onSubmit });
+
+  return (
+    <Editor
+      language={language}
+      theme={MonacoTheme.DARK}
+      value={value}
+      onChange={(nextValue) => onChange?.(nextValue ?? "")}
+      options={readOnly ? READ_ONLY_EDITOR_OPTIONS : EDITOR_OPTIONS}
+      onMount={functions.handleMount}
+    />
+  );
+};

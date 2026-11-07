@@ -1,5 +1,7 @@
 import { lazy, Suspense } from "react";
 
+import type { CursorPosition } from "@/constants";
+
 import { useSourcePane } from "./hooks/use-source-pane";
 
 const CodeEditor = lazy(() =>
@@ -11,9 +13,16 @@ const CodeEditor = lazy(() =>
 interface SourcePaneProps {
   code: string;
   onCodeChange: (value: string) => void;
+  onCursorChange: (position: CursorPosition) => void;
+  onTranslate: () => void;
 }
 
-export const SourcePane = ({ code, onCodeChange }: SourcePaneProps) => {
+export const SourcePane = ({
+  code,
+  onCodeChange,
+  onCursorChange,
+  onTranslate,
+}: SourcePaneProps) => {
   const { state } = useSourcePane({ code });
 
   return (
@@ -34,7 +43,13 @@ export const SourcePane = ({ code, onCodeChange }: SourcePaneProps) => {
       </div>
       <div className="min-h-0 flex-1">
         <Suspense>
-          <CodeEditor language="cpp" value={code} onChange={onCodeChange} />
+          <CodeEditor
+            language="cpp"
+            value={code}
+            onChange={onCodeChange}
+            onCursorChange={onCursorChange}
+            onSubmit={onTranslate}
+          />
         </Suspense>
       </div>
     </section>
