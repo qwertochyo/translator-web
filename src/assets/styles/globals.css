@@ -10,6 +10,7 @@
   --font-heading: var(--font-sans);
   --font-sans: "Onest Variable", sans-serif;
   --font-mono: "JetBrains Mono Variable", monospace;
+  --color-success: var(--success);
   --color-faint: var(--faint);
   --color-soft: var(--soft);
   --color-panel-border: var(--panel-border);
@@ -64,6 +65,7 @@
   --panel-border: #e4e4e7;
   --soft: #3f3f46;
   --faint: #71717a;
+  --success: #16a34a;
   --radius: 0.625rem;
 
   color-scheme: light;
@@ -92,6 +94,7 @@
   --panel-border: #1f1f23;
   --soft: #d4d4d8;
   --faint: #7f7f88;
+  --success: #4ade80;
 
   color-scheme: dark;
 }

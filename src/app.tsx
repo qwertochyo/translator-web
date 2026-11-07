@@ -9,6 +9,7 @@ import {
   ResizablePanel,
   ResizablePanelGroup,
 } from "@/components/ui/resizable";
+import { StatusBar } from "@/components/status-bar";
 
 export const App = () => {
   const [code, setCode] = useState("");
@@ -35,6 +36,7 @@ export const App = () => {
           </ResizablePanel>
         </ResizablePanelGroup>
       </main>
+      <StatusBar line={1} column={1} />
     </div>
   );
 };

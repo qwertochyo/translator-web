@@ -14,10 +14,10 @@ export const SourcePane = ({ code }: SourcePaneProps) => {
     >
       <div className="flex h-11 shrink-0 items-center justify-between gap-3 border-b border-panel-border bg-panel-header px-3.5">
         <div className="flex items-center gap-2.5">
-          <span className="rounded-sm border border-sky-600/25 bg-sky-600/8 px-1.5 py-0.5 font-mono text-[11.5px] leading-4 font-semibold text-sky-700 dark:border-sky-400/30 dark:bg-sky-400/10 dark:text-sky-300">
+          <span className="rounded-sm border border-sky-600/25 bg-sky-600/8 px-1.5 py-0.5 font-mono leading-4 font-semibold text-sky-700 dark:border-sky-400/30 dark:bg-sky-400/10 dark:text-sky-300">
             C++
           </span>
-          <span className="font-mono text-[13px] text-soft">main.cpp</span>
+          <span className="font-mono text-soft">main.cpp</span>
         </div>
         <span className="font-mono text-xs text-muted-foreground">
           {state.sizeLabel}
