@@ -17,18 +17,31 @@ const EDITOR_OPTIONS: editor.IStandaloneEditorConstructionOptions = {
   lineNumbersMinChars: 3,
 };
 
+const READ_ONLY_EDITOR_OPTIONS: editor.IStandaloneEditorConstructionOptions = {
+  ...EDITOR_OPTIONS,
+  readOnly: true,
+  domReadOnly: true,
+  renderLineHighlight: "none",
+};
+
 interface CodeEditorProps {
   language: string;
   value: string;
+  readOnly?: boolean;
   onChange?: (value: string) => void;
 }
 
-export const CodeEditor = ({ language, value, onChange }: CodeEditorProps) => (
+export const CodeEditor = ({
+  language,
+  value,
+  readOnly = false,
+  onChange,
+}: CodeEditorProps) => (
   <Editor
     language={language}
     theme={MonacoTheme.DARK}
     value={value}
     onChange={(nextValue) => onChange?.(nextValue ?? "")}
-    options={EDITOR_OPTIONS}
+    options={readOnly ? READ_ONLY_EDITOR_OPTIONS : EDITOR_OPTIONS}
   />
 );

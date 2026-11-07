@@ -1,8 +1,19 @@
+import { lazy, Suspense } from "react";
 import { CopyIcon, DownloadIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
-export const OutputPane = () => (
+const CodeEditor = lazy(() =>
+  import("@/components/code-editor").then((module) => ({
+    default: module.CodeEditor,
+  })),
+);
+
+interface OutputPaneProps {
+  output: string | undefined;
+}
+
+export const OutputPane = ({ output }: OutputPaneProps) => (
   <section
     aria-label="Результат на C"
     className="flex h-full flex-col overflow-hidden rounded-xl border bg-card"
@@ -25,6 +36,12 @@ export const OutputPane = () => (
         </Button>
       </div>
     </div>
-    <div className="flex-1" />
+    <div className="min-h-0 flex-1">
+      {output !== undefined && (
+        <Suspense>
+          <CodeEditor language="c" value={output} readOnly />
+        </Suspense>
+      )}
+    </div>
   </section>
 );

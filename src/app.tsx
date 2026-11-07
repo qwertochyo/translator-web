@@ -1,5 +1,3 @@
-import { useState } from "react";
-
 import { Header } from "@/components/header";
 import { OutputPane } from "@/components/output-pane";
 import { SourcePane } from "@/components/source-pane";
@@ -10,29 +8,33 @@ import {
   ResizablePanelGroup,
 } from "@/components/ui/resizable";
 import { StatusBar } from "@/components/status-bar";
+import { useApp } from "@/hooks/use-app";
 
 export const App = () => {
-  const [code, setCode] = useState("");
+  const { state, functions } = useApp();
 
   return (
     <div className="flex h-dvh flex-col text-sm">
       <Header />
       <Toolbar
-        code={code}
-        onCodeChange={setCode}
-        onTranslate={() => console.log(code)}
+        code={state.code}
+        onCodeChange={functions.handleCodeChange}
+        onTranslate={functions.handleTranslate}
       />
       <main className="min-h-0 flex-1 px-4 pb-4">
         <ResizablePanelGroup>
           <ResizablePanel defaultSize="50%" minSize="25%">
-            <SourcePane code={code} onCodeChange={setCode} />
+            <SourcePane
+              code={state.code}
+              onCodeChange={functions.handleCodeChange}
+            />
           </ResizablePanel>
           <ResizableHandle
             withHandle
             className="w-3 bg-transparent [&>div]:h-10 [&>div]:w-1.5 [&>div]:rounded-md [&>div]:border [&>div]:border-input"
           />
           <ResizablePanel defaultSize="50%" minSize="25%">
-            <OutputPane />
+            <OutputPane output={state.output} />
           </ResizablePanel>
         </ResizablePanelGroup>
       </main>
