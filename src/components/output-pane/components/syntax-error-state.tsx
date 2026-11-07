@@ -8,12 +8,14 @@ interface SyntaxErrorStateProps {
   message: string;
   line: number | undefined;
   onGoToLine: () => void;
+  onOpenHelp: () => void;
 }
 
 export const SyntaxErrorState = ({
   message,
   line,
   onGoToLine,
+  onOpenHelp,
 }: SyntaxErrorStateProps) => {
   return (
     <div className="flex flex-col gap-4 p-5">
@@ -37,7 +39,12 @@ export const SyntaxErrorState = ({
               </Button>
             )}
 
-            <Button variant="ghost" size="sm" className="text-soft">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={onOpenHelp}
+              className="text-soft"
+            >
               <BookOpenIcon />
               Что поддерживается
             </Button>

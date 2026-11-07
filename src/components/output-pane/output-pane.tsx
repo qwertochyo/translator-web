@@ -28,6 +28,7 @@ interface OutputPaneProps {
   errorDetails: string | undefined;
   onGoToError: () => void;
   onRetry: () => void;
+  onOpenHelp: () => void;
 }
 
 export const OutputPane = ({
@@ -39,6 +40,7 @@ export const OutputPane = ({
   errorDetails,
   onGoToError,
   onRetry,
+  onOpenHelp,
 }: OutputPaneProps) => {
   const { state, functions } = useOutputPane({ output });
 
@@ -91,13 +93,14 @@ export const OutputPane = ({
         </div>
       </div>
       <div className="min-h-0 flex-1">
-        {status === OutputStatus.IDLE && <EmptyState />}
+        {status === OutputStatus.IDLE && <EmptyState onOpenHelp={onOpenHelp} />}
         {status === OutputStatus.LOADING && <LoadingState />}
         {status === OutputStatus.SYNTAX_ERROR && errorMessage && (
           <SyntaxErrorState
             message={errorMessage}
             line={errorLine}
             onGoToLine={onGoToError}
+            onOpenHelp={onOpenHelp}
           />
         )}
         {status === OutputStatus.OFFLINE && (

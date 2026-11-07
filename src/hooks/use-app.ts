@@ -9,6 +9,7 @@ import {
   OutputStatus,
 } from "@/constants";
 import { useTranslate } from "@/hooks/use-translate";
+import { useDisclosure } from "@/hooks/use-disclosure";
 import { ApiError, ServerUnavailableError } from "@/api";
 import { parseErrorPosition } from "@/utils/parse-error-position";
 import { byteColumnToCharColumn } from "@/utils/byte-column-to-char-column";
@@ -33,6 +34,7 @@ export const useApp = () => {
   const [code, setCode] = useState("");
   const [cursor, setCursor] = useState(INITIAL_CURSOR_POSITION);
   const translateMutation = useTranslate();
+  const help = useDisclosure();
 
   const isEmpty = code.trim().length === 0;
 
@@ -133,5 +135,6 @@ export const useApp = () => {
       handleSourceEditorMount,
       handleGoToError,
     },
+    features: { help },
   };
 };

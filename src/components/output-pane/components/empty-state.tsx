@@ -5,7 +5,11 @@ import { Button } from "@/components/ui/button";
 import { CenteredState } from "./centered-state";
 import { ShortcutHint } from "./shortcut-hint";
 
-export const EmptyState = () => (
+interface EmptyStateProps {
+  onOpenHelp: () => void;
+}
+
+export const EmptyState = ({ onOpenHelp }: EmptyStateProps) => (
   <CenteredState
     icon={FileCodeIcon}
     title="Здесь появится код на C"
@@ -18,6 +22,7 @@ export const EmptyState = () => (
     <Button
       variant="ghost"
       size="sm"
+      onClick={onOpenHelp}
       className="mt-2 text-sky-700 dark:text-sky-300"
     >
       Что поддерживает транслятор

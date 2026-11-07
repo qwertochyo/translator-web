@@ -31,6 +31,7 @@ interface ToolbarProps {
   errorLine: number | undefined;
   onCodeChange: (code: string) => void;
   onTranslate: () => void;
+  onOpenHelp: () => void;
 }
 
 export const Toolbar = ({
@@ -41,6 +42,7 @@ export const Toolbar = ({
   errorLine,
   onCodeChange,
   onTranslate,
+  onOpenHelp,
 }: ToolbarProps) => {
   const { state, functions } = useToolbar({ code, onCodeChange });
   const isTranslating = status === OutputStatus.LOADING;
@@ -83,7 +85,10 @@ export const Toolbar = ({
               ))}
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            <DropdownMenuItem className="px-2.5 py-2 text-soft">
+            <DropdownMenuItem
+              onClick={onOpenHelp}
+              className="px-2.5 py-2 text-soft"
+            >
               <BookOpenIcon />
               Что поддерживает транслятор
             </DropdownMenuItem>

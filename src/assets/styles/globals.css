@@ -10,6 +10,7 @@
   --font-heading: var(--font-sans);
   --font-sans: "Onest Variable", sans-serif;
   --font-mono: "JetBrains Mono Variable", monospace;
+  --font-mono--font-feature-settings: "liga" 0, "calt" 0;
   --color-warning: var(--warning);
   --color-success: var(--success);
   --color-faint: var(--faint);

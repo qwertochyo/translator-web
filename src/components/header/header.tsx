@@ -4,7 +4,11 @@ import { REPOSITORY_URL } from "@/constants";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/utils/cn";
 
-export const Header = () => {
+interface HeaderProps {
+  onOpenHelp: () => void;
+}
+
+export const Header = ({ onOpenHelp }: HeaderProps) => {
   return (
     <header className="flex flex-wrap items-center justify-between gap-3 border-b py-2.5 px-4">
       <div className="flex items-center gap-3">
@@ -20,7 +24,11 @@ export const Header = () => {
         </span>
       </div>
       <div className="flex items-center gap-1">
-        <Button variant="ghost" className="gap-2 px-3 text-soft">
+        <Button
+          variant="ghost"
+          onClick={onOpenHelp}
+          className="gap-2 px-3 text-soft"
+        >
           <BookOpenIcon />
           Справка
         </Button>
