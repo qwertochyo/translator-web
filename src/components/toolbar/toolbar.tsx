@@ -30,7 +30,7 @@ export const Toolbar = ({ code, onCodeChange, onTranslate }: ToolbarProps) => {
   const { state, functions } = useToolbar({ code, onCodeChange });
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3">
+    <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
       <div className="flex flex-wrap items-center gap-2">
         <DropdownMenu>
           <DropdownMenuTrigger
