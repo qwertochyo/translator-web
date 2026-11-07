@@ -14,6 +14,8 @@ export const INITIAL_CURSOR_POSITION: CursorPosition = { line: 1, column: 1 };
 
 export const MIN_LOADING_MS = 1000;
 
+export const MOBILE_MEDIA_QUERY = "(width < 48rem)";
+
 export interface EditorMarker {
   line: number;
   column: number;
@@ -52,3 +54,9 @@ export const ToastType = {
   ERROR: "error",
 } as const;
 export type ToastType = (typeof ToastType)[keyof typeof ToastType];
+
+export const MobileTab = {
+  SOURCE: "source",
+  OUTPUT: "output",
+} as const;
+export type MobileTab = (typeof MobileTab)[keyof typeof MobileTab];

@@ -39,7 +39,7 @@ export const StatusBar = ({ line, column }: StatusBarProps) => {
   const { state } = useStatusBar();
 
   return (
-    <footer className="flex flex-wrap items-center justify-between gap-3 border-t px-4 py-1.5 text-xs leading-4.5 text-muted-foreground">
+    <footer className="hidden flex-wrap items-center justify-between gap-3 border-t px-4 py-1.5 text-xs leading-4.5 text-muted-foreground md:flex">
       <div className="flex flex-wrap items-center gap-4">
         <span>
           Строка {line}, столбец {column}

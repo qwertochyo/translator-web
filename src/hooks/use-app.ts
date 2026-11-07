@@ -6,10 +6,13 @@ import {
   HttpStatus,
   INITIAL_CURSOR_POSITION,
   MAX_BODY_BYTES,
+  MOBILE_MEDIA_QUERY,
+  MobileTab,
   OutputStatus,
 } from "@/constants";
 import { useTranslate } from "@/hooks/use-translate";
 import { useDisclosure } from "@/hooks/use-disclosure";
+import { useMediaQuery } from "@/hooks/use-media-query";
 import { ApiError, ServerUnavailableError } from "@/api";
 import { parseErrorPosition } from "@/utils/parse-error-position";
 import { byteColumnToCharColumn } from "@/utils/byte-column-to-char-column";
@@ -35,6 +38,8 @@ export const useApp = () => {
   const [cursor, setCursor] = useState(INITIAL_CURSOR_POSITION);
   const translateMutation = useTranslate();
   const help = useDisclosure();
+  const isMobile = useMediaQuery(MOBILE_MEDIA_QUERY);
+  const [mobileTab, setMobileTab] = useState<MobileTab>(MobileTab.SOURCE);
 
   const isEmpty = code.trim().length === 0;
 
@@ -94,12 +99,16 @@ export const useApp = () => {
       return;
     }
 
-    editorInstance.revealLineInCenter(errorMarker.line);
-    editorInstance.setPosition({
-      lineNumber: errorMarker.line,
-      column: errorMarker.column,
+    setMobileTab(MobileTab.SOURCE);
+    requestAnimationFrame(() => {
+      editorInstance.layout();
+      editorInstance.revealLineInCenter(errorMarker.line);
+      editorInstance.setPosition({
+        lineNumber: errorMarker.line,
+        column: errorMarker.column,
+      });
+      editorInstance.focus();
     });
-    editorInstance.focus();
   };
 
   const handleTranslate = () => {
@@ -108,10 +117,13 @@ export const useApp = () => {
     }
 
     translateMutation.mutate(code);
+    setMobileTab(MobileTab.OUTPUT);
   };
 
   return {
     state: {
+      isMobile,
+      mobileTab,
       code,
       cursor,
       outputStatus,
@@ -131,6 +143,7 @@ export const useApp = () => {
     functions: {
       handleCodeChange: setCode,
       handleCursorChange: setCursor,
+      handleMobileTabChange: setMobileTab,
       handleTranslate,
       handleSourceEditorMount,
       handleGoToError,
