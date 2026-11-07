@@ -4,7 +4,10 @@ const secondsFormat = new Intl.NumberFormat("ru-RU", {
   maximumFractionDigits: 1,
 });
 
-export const formatDuration = (ms: number) =>
-  ms < MS_IN_SECOND
-    ? `${Math.round(ms)} мс`
-    : `${secondsFormat.format(ms / MS_IN_SECOND)} с`;
+export const formatDuration = (ms: number) => {
+  const roundedMs = Math.round(ms);
+
+  return roundedMs < MS_IN_SECOND
+    ? `${roundedMs} мс`
+    : `${secondsFormat.format(roundedMs / MS_IN_SECOND)} с`;
+};
