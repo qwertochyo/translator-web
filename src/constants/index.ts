@@ -8,6 +8,8 @@ export const SERVER_ADDRESS = "localhost:8080";
 
 export const INITIAL_CURSOR_POSITION: CursorPosition = { line: 1, column: 1 };
 
+export const MIN_LOADING_MS = 1000;
+
 export interface EditorMarker {
   line: number;
   column: number;

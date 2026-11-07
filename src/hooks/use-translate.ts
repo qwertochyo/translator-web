@@ -1,6 +1,8 @@
 import { useMutation } from "@tanstack/react-query";
 
 import { postTranslate } from "@/api";
+import { wait } from "@/utils/wait";
+import { MIN_LOADING_MS } from "@/constants";
 
 export interface TranslateResult {
   output: string;
@@ -9,9 +11,13 @@ export interface TranslateResult {
 
 const translate = async (code: string): Promise<TranslateResult> => {
   const startedAt = performance.now();
-  const { data } = await postTranslate(code);
 
-  return { output: data, durationMs: performance.now() - startedAt };
+  try {
+    const { data } = await postTranslate(code);
+    return { output: data, durationMs: performance.now() - startedAt };
+  } finally {
+    await wait(Math.max(0, MIN_LOADING_MS - (performance.now() - startedAt)));
+  }
 };
 
 export const useTranslate = () => {
