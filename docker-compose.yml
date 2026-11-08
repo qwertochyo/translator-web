@@ -1,0 +1,12 @@
+services:
+  translator:
+    build: https://github.com/deadsnxcks/translator-ccp-c.git#c4e35efe22f588c17d7f2d2aadc1ac23ab7f9df5
+    ports:
+      - "8080:8080"
+
+  web:
+    build: .
+    ports:
+      - "3000:80"
+    depends_on:
+      - translator
